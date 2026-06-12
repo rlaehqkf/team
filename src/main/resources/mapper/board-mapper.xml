@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+  <mapper namespace="com.api.one.unknown.board.model.dao.BoardMapper">
+  
+  	<insert id="saveBoard">
+	  	<selectKey keyProperty="boardNo" resultType="_int" order="BEFORE">
+	        SELECT 
+	               MAX(BOARD_NO)
+	          FROM 
+	               UNKNOWN_BOARD
+	    </selectKey>
+  		INSERT 
+  		  INTO 
+  		       UNKNOWN_BOARD
+  		       (
+			   BOARD_NO
+			 , REF_USER
+			 , BOARD_TITLE
+			 , BOARD_CONTENT
+			 , CREATE_DATE
+			 , VIEWS
+			   )
+		VALUES 
+		       (
+			   SEQ_UB.NEXTVAL
+			 , #{refUser}
+			 , #{boardTitle}
+			 , #{boardContent}
+			 , SYSTIMESTAMP
+			 , 0
+			   )
+  	</insert>
+  </mapper>
